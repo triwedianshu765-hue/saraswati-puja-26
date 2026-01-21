@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Saraswati Puja 2026</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Sofia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #ffd700;
+            --neon-orange: #ff6600;
+            --neon-blue: #00f3ff;
+            --dark-bg: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--dark-bg); color: #fff; font-family: 'Montserrat', sans-serif; text-align: center; overflow-x: hidden; }
+
+        /* --- Magic Box Overlay --- */
+        #magic-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #222 0%, #000 100%);
+            z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: 0.8s ease-in-out;
+        }
+        .gift-box { width: 140px; cursor: pointer; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* --- Background Effects --- */
+        #fireworks-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        .container { padding: 20px; max-width: 500px; margin: 0 auto; }
+        .festive-title { font-family: 'Sofia', cursive; color: var(--gold); font-size: 2.2rem; text-shadow: 0 0 15px rgba(255, 215, 0, 0.7); margin: 15px 0; line-height: 1.2; }
+
+        /* --- Photo Frame --- */
+        .photo-frame {
+            position: relative; width: 260px; height: 260px; margin: 20px auto;
+            border: 6px solid var(--gold); border-radius: 15px; padding: 10px;
+            background: linear-gradient(45deg, #1a1a1a, #000);
+            box-shadow: 0 0 30px var(--neon-orange); overflow: hidden;
+        }
+        #display-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: none; }
+        .frame-placeholder { line-height: 230px; font-size: 4rem; color: #333; }
+
+        /* --- Countdown --- */
+        #timer { display: flex; justify-content: space-around; margin: 20px 0; }
+        .timer-box { background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 10px; width: 22%; border-bottom: 3px solid var(--gold); }
+        .timer-box span { display: block; font-size: 1.2rem; font-weight: bold; color: var(--neon-blue); }
+
+        /* --- Form Elements --- */
+        .input-panel { background: rgba(255, 255, 255, 0.03); padding: 20px; border-radius: 20px; margin: 20px 0; border: 1px solid var(--gold); }
+        input[type="text"] { width: 100%; padding: 12px; border-radius: 25px; border: 2px solid var(--gold); background: transparent; color: #fff; text-align: center; margin-bottom: 15px; outline: none; }
+        .btn-upload { background: var(--neon-orange); color: white; padding: 10px 20px; border-radius: 25px; cursor: pointer; display: inline-block; font-weight: bold; }
+
+        /* --- WhatsApp Sticky --- */
+        .whatsapp-btn { position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 400px; background: #25D366; color: #fff; padding: 15px; border-radius: 50px; font-weight: bold; text-decoration: none; z-index: 999; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .whatsapp-btn i { margin-right: 10px; font-size: 1.4rem; }
+
+        /* --- Developer Credit --- */
+        .dev-footer { position: fixed; bottom: 0; left: 0; width: 100%; background: #000; color: #fff; font-size: 12px; padding: 10px 0; border-top: 1px solid var(--gold); z-index: 998; letter-spacing: 1px; }
+
+        .ad-slot { margin: 15px 0; min-height: 60px; background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #444; }
+        .music-ctrl { position: fixed; top: 15px; right: 15px; background: rgba(0,0,0,0.6); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); line-height: 40px; z-index: 10001; cursor: pointer; }
+        
+        .confetti { position: fixed; top: -50px; pointer-events: none; z-index: 999; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="music-ctrl" onclick="toggleMusic()"><i id="m-icon" class="fas fa-music"></i></div>
+
+    <div id="magic-overlay" onclick="revealGreeting()">
+        <img src="https://cdn-icons-png.flaticon.com/512/678/678922.png" class="gift-box">
+        <h2 style="color: var(--gold); margin-top: 20px; font-family: 'Sofia';">Click to Open Your Festive Gift!</h2>
+    </div>
+
+    <div class="ad-slot">ADVERTISEMENT (TOP)</div>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="container">
+        <h3 id="sender-text" style="color: var(--neon-blue); margin-bottom: 5px;"></h3>
+        <h1 class="festive-title">Happy Saraswati Puja 2026</h1>
+
+        <div id="timer">
+            <div class="timer-box"><span id="days">00</span>Days</div>
+            <div class="timer-box"><span id="hours">00</span>Hrs</div>
+            <div class="timer-box"><span id="mins">00</span>Min</div>
+            <div class="timer-box"><span id="secs">00</span>Sec</div>
+        </div>
+
+        <div class="ad-slot">ADVERTISEMENT (MIDDLE)</div>
+
+        <div class="photo-frame">
+            <div id="placeholder" class="frame-placeholder"><i class="fas fa-om"></i></div>
+            <img id="display-photo">
+        </div>
+
+        <h2 id="name-display" class="festive-title" style="font-size: 1.8rem;"></h2>
+
+        <div class="input-panel">
+            <input type="text" id="name-input" placeholder="Enter Your Name">
+            <label class="btn-upload">
+                <i class="fas fa-camera"></i> Upload Photo
+                <input type="file" id="file-input" accept="image/*" style="display:none" onchange="uploadToImgBB()">
+            </label>
+            <p id="up-status" style="font-size: 11px; margin-top: 10px; color: var(--gold);"></p>
+        </div>
+
+        <div class="ad-slot">ADVERTISEMENT (BOTTOM)</div>
+        <div style="height: 120px;"></div>
+    </div>
+
+    <a href="#" id="share-wa" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> Share on WhatsApp
+    </a>
+
+    <div class="dev-footer">Developed by Mr Anshu Triwedi</div>
+
+    <audio id="bg-audio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const API_KEY = "8cc04d7b8f7410978419ebc0368b7921";
+        let uploadedUrl = "";
+        const audio = document.getElementById('bg-audio');
+
+        // URL Parser
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.get('name')) {
+            document.getElementById('sender-text').innerText = urlParams.get('name') + " has sent you a wish!";
+            document.getElementById('name-display').innerText = urlParams.get('name');
+        }
+        if(urlParams.get('img')) {
+            uploadedUrl = urlParams.get('img');
+            document.getElementById('display-photo').src = uploadedUrl;
+            document.getElementById('display-photo').style.display = 'block';
+            document.getElementById('placeholder').style.display = 'none';
+        }
+
+        function revealGreeting() {
+            document.getElementById('magic-overlay').style.transform = 'translateY(-100%)';
+            audio.play().catch(e => console.log("Audio Play Blocked"));
+            startFireworks();
+            startConfetti();
+        }
+
+        function toggleMusic() {
+            if(audio.paused) { audio.play(); document.getElementById('m-icon').className = 'fas fa-volume-up'; }
+            else { audio.pause(); document.getElementById('m-icon').className = 'fas fa-volume-mute'; }
+        }
+
+        // Countdown to Jan 14, 2026
+        const target = new Date("Jan 14, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = target - now;
+            if(diff < 0) return;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+
+        async function uploadToImgBB() {
+            const file = document.getElementById('file-input').files[0];
+            const status = document.getElementById('up-status');
+            if(!file) return;
+
+            status.innerText = "Applying Divine Touch... ✨";
+            const formData = new FormData();
+            formData.append("image", file);
+
+            try {
+                const res = await fetch(`https://api.imgbb.com/1/upload?key=${API_KEY}`, { method: "POST", body: formData });
+                const data = await res.json();
+                if(data.success) {
+                    uploadedUrl = data.data.url;
+                    document.getElementById('display-photo').src = uploadedUrl;
+                    document.getElementById('display-photo').style.display = 'block';
+                    document.getElementById('placeholder').style.display = 'none';
+                    status.innerText = "Photo Added Successfully!";
+                    updateShare();
+                }
+            } catch(e) { status.innerText = "Upload failed! Try again."; }
+        }
+
+        function updateShare() {
+            const name = document.getElementById('name-input').value || "Your Friend";
+            const currentBase = window.location.href.split('?')[0];
+            const shareUrl = `${currentBase}?name=${encodeURIComponent(name)}&img=${encodeURIComponent(uploadedUrl)}`;
+            const msg = encodeURIComponent(`✨ *${name}* has sent you a magical Makar sankranti pongal onam lohri and AIO gift ! 🎁\nClick here to see yours: \n`);
+            document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${msg}${encodeURIComponent(shareUrl)}`;
+        }
+
+        document.getElementById('name-input').addEventListener('input', (e) => {
+            document.getElementById('name-display').innerText = e.target.value;
+            updateShare();
+        });
+
+        // --- Animations ---
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let particles = [];
+            function draw() {
+                ctx.fillStyle = 'rgba(10,10,10,0.1)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+                if(Math.random() < 0.05) {
+                    let x = Math.random()*canvas.width, y = Math.random()*canvas.height/2;
+                    let color = `hsl(${Math.random()*360},100%,50%)`;
+                    for(let i=0; i<30; i++) particles.push({x, y, vx:(Math.random()-0.5)*8, vy:(Math.random()-0.5)*8, a:1, c:color});
+                }
+                particles.forEach((p, i) => {
+                    p.x+=p.vx; p.y+=p.vy; p.a-=0.01;
+                    if(p.a<=0) particles.splice(i,1);
+                    ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2,0,7); ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function startConfetti() {
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.innerText = '2026';
+                el.style.left = Math.random()*100+'vw';
+                el.style.color = ['#ffd700','#ff6600','#00f3ff'][Math.floor(Math.random()*3)];
+                el.style.animationDuration = (Math.random()*3+3)+'s';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 6000);
+            }, 400);
+        }
+        updateShare();
+    </script>
+</body>
+</html>
